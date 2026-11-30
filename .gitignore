@@ -1,0 +1,14 @@
+# Keil build output
+Objects/
+Listings/
+*.axf
+*.o
+*.crf
+*.d
+*.lnp
+*.htm
+*.Bak
+# Keil per-user UI/debug state
+*.uvguix*
+*.uvoptx
+DebugConfig/

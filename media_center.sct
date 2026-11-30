@@ -1,0 +1,23 @@
+; *************************************************************
+; Media Center memory layout (scatter file)
+;
+; Needed because USB_DMA = 1: the USB DMA descriptor tables (section
+; "USB_RAM" in usbhw.c) must sit at 0x20080000, the address the USB
+; hardware is given in USB_Reset() (UDCAH = USB_RAM_ADR). The audio sample
+; buffer follows them at DMA_BUF_ADR (usbhw.h). Same layout as the course
+; USBAudio example's DMA.sct.
+; *************************************************************
+
+LR_IROM1 0x00000000 0x00080000  {    ; load region: 512 KB flash
+  ER_IROM1 0x00000000 0x00080000  {  ; code and constants (photos, font)
+   *.o (RESET, +First)
+   *(InRoot$$Sections)
+   .ANY (+RO)
+  }
+  RW_IRAM1 0x10000000 0x00008000  {  ; 32 KB: variables, stack, heap
+   .ANY (+RW +ZI)
+  }
+  RW_USBRAM 0x20080000 0x00004000  { ; 16 KB AHB bank: USB DMA tables
+   usbhw.o (USB_RAM)
+  }
+}
